@@ -1,0 +1,10 @@
+django
+pymongo
+djangorestframework
+djangorestframework-simplejwt
+django-cors-headers
+pillow
+python-dotenv
+scikit-learn
+pandas
+numpy
