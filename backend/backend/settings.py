@@ -42,7 +42,8 @@ INSTALLED_APPS = [
     'rest_framework',                    # Django REST Framework
     'rest_framework_simplejwt',          # JWT Authentication
     'corsheaders',                       # CORS pour le frontend
-    'api'
+    'api',
+    'rest_framework_simplejwt.token_blacklist'
 ]
 
 MIDDLEWARE = [
@@ -78,17 +79,31 @@ WSGI_APPLICATION = 'backend.wsgi.application'
 
 # Database
 # https://docs.djangoproject.com/en/5.2/ref/settings/#databases
+# =========================
+# DATABASE CONFIG (Postgres / SQLite)
+# =========================
 
-DATABASES = {
-    'default': {
-        'ENGINE': 'django.db.backends.postgresql',  # ← ORM pour PostgreSQL
-        'NAME': 'ARS',                # ← Nom de ta base
-        'USER': 'postgres',                         # ← Utilisateur PostgreSQL
-        'PASSWORD': BDPASS,                     # ← Ton mot de passe
-        'HOST': 'localhost',                        # ← Serveur local
-        'PORT': '5432',                             # ← Port par défaut
+USE_SQLITE = os.getenv("USE_SQLITE", "false").lower() == "true"
+
+if USE_SQLITE:
+    DATABASES = {
+        'default': {
+            'ENGINE': 'django.db.backends.sqlite3',
+            'NAME': BASE_DIR / 'db.sqlite3',
+        }
     }
-}
+else:
+    DATABASES = {
+        'default': {
+            'ENGINE': 'django.db.backends.postgresql',
+            'NAME': 'ARS',
+            'USER': 'postgres',
+            'PASSWORD': BDPASS,
+            'HOST': 'localhost',
+            'PORT': '5432',
+        }
+    }
+
 
 
 # Password validation
@@ -180,11 +195,10 @@ SIMPLE_JWT = {
 
 
 CORS_ALLOW_ALL_ORIGINS = True
- 
+
 CORS_ALLOWED_ORIGINS = [
-    "http://localhost:3000",       # React en développement
-     "http://localhost:5173",       # Vite en développement
-     "https://votre-frontend.com",  # Production
+    'http://localhost:5173',
+    'http://127.0.0.1:8000'
  ]
 
 

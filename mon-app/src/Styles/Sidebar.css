@@ -1,0 +1,75 @@
+/* ==================== Sidebar.css ==================== */
+.side-nav {
+    width: 80px;
+    background: var(--secondary);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px 0;
+    position: fixed;
+    height: 100vh;
+    z-index: 100;
+    box-shadow: 3px 0 10px var(--shadow);
+}
+
+.nav-logo {
+    font-size: 32px;
+    margin-bottom: 40px;
+    color: var(--highlight);
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+}
+
+.nav-item {
+    margin: 20px 0;
+    font-size: 28px;
+    color: var(--text);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    padding: 12px;
+    border-radius: 12px;
+}
+
+.nav-item:hover {
+    color: var(--highlight);
+    background: var(--hover-bg);
+    transform: scale(1.15);
+}
+
+.nav-item.active {
+    color: var(--highlight);
+    background: var(--hover-bg);
+}
+
+.nav-item.active::after {
+    content: '';
+    position: absolute;
+    width: 4px;
+    height: 70%;
+    background: var(--highlight);
+    right: -10px;
+    top: 15%;
+    border-radius: 2px;
+}
+
+@media (max-width: 768px) {
+    .side-nav {
+        width: 60px;
+        padding: 15px 0;
+    }
+
+    .nav-logo {
+        font-size: 24px;
+        margin-bottom: 30px;
+    }
+
+    .nav-item {
+        margin: 15px 0;
+        padding: 8px;
+    }
+}

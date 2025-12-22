@@ -1,0 +1,53 @@
+/* ==================== Toast.css ==================== */
+.toast {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    padding: 15px 25px;
+    border-radius: 12px;
+    background: var(--secondary);
+    color: var(--text);
+    box-shadow: 0 8px 25px var(--shadow);
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.3s ease;
+    z-index: 3000;
+    max-width: 350px;
+    border-left: 4px solid var(--highlight);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.toast.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.toast.error {
+    border-left-color: #ff4757;
+}
+
+.toast-icon {
+    font-size: 20px;
+    color: var(--highlight);
+}
+
+.toast.error .toast-icon {
+    color: #ff4757;
+}
+
+.toast-message {
+    flex: 1;
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+@media (max-width: 768px) {
+    .toast {
+        bottom: 20px;
+        right: 20px;
+        left: 20px;
+        max-width: none;
+    }
+}

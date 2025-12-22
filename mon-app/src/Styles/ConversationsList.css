@@ -1,0 +1,209 @@
+/* src/pages/Messages/ConversationsList.css */
+
+.conversations-sidebar {
+    width: 350px;
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    background: var(--secondary);
+}
+
+.conversations-header {
+    padding: 20px;
+    border-bottom: 1px solid var(--border);
+}
+
+.conversations-title {
+    font-size: 20px;
+    color: var(--highlight);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0;
+    font-weight: 600;
+}
+
+.conversations-list {
+    flex: 1;
+    overflow-y: auto;
+}
+
+/* Scrollbar personnalisée */
+.conversations-list::-webkit-scrollbar {
+    width: 6px;
+}
+
+.conversations-list::-webkit-scrollbar-track {
+    background: var(--primary);
+}
+
+.conversations-list::-webkit-scrollbar-thumb {
+    background: var(--border);
+    border-radius: 3px;
+}
+
+.conversations-list::-webkit-scrollbar-thumb:hover {
+    background: var(--text-tertiary);
+}
+
+.conversation-item {
+    display: flex;
+    align-items: center;
+    padding: 15px 20px;
+    border-bottom: 1px solid var(--border);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.conversation-item:hover {
+    background: var(--hover-bg);
+}
+
+.conversation-item.active {
+    background: rgba(233, 69, 96, 0.1);
+    border-left: 3px solid var(--highlight);
+}
+
+.conversation-avatar {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 18px;
+    margin-right: 15px;
+    overflow: hidden;
+    flex-shrink: 0;
+    color: white;
+}
+
+.conversation-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.conversation-info {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+}
+
+.conversation-name {
+    font-weight: 600;
+    margin-bottom: 5px;
+    color: var(--text);
+    font-size: 15px;
+}
+
+.conversation-preview {
+    font-size: 14px;
+    color: var(--text-secondary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
+}
+
+.conversation-meta {
+    text-align: right;
+    font-size: 12px;
+    color: var(--text-tertiary);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 5px;
+    flex-shrink: 0;
+    margin-left: 10px;
+}
+
+.conversation-time {
+    white-space: nowrap;
+    font-size: 11px;
+}
+
+.unread-badge {
+    background: var(--highlight);
+    color: white;
+    border-radius: 50%;
+    min-width: 20px;
+    height: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: bold;
+    padding: 0 6px;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+    50% {
+        transform: scale(1.1);
+        opacity: 0.8;
+    }
+}
+
+/* État de chargement */
+.conversations-list .loading-state {
+    padding: 40px;
+    text-align: center;
+    color: var(--text-secondary);
+}
+
+/* État vide */
+.conversations-list .empty-state {
+    padding: 40px 20px;
+    text-align: center;
+    color: var(--text-secondary);
+}
+
+.conversations-list .empty-state p {
+    margin: 0 0 10px 0;
+    font-size: 16px;
+}
+
+.conversations-list .empty-state p:last-child {
+    font-size: 14px;
+    color: var(--text-tertiary);
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+    .conversations-sidebar {
+        width: 300px;
+    }
+}
+
+@media (max-width: 768px) {
+    .conversations-sidebar {
+        width: 100%;
+        border-right: none;
+    }
+    
+    .conversation-item {
+        padding: 12px 15px;
+    }
+    
+    .conversation-avatar {
+        width: 45px;
+        height: 45px;
+        font-size: 16px;
+    }
+    
+    .conversation-name {
+        font-size: 14px;
+    }
+    
+    .conversation-preview {
+        font-size: 13px;
+    }
+}

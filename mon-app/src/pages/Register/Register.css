@@ -1,0 +1,71 @@
+/* src/styles/Register.css */
+
+/* Importer les styles de Login.css comme base */
+@import '../Login/Login.css';
+
+/* Styles spécifiques pour l'inscription */
+
+/* Supprimer la disposition en ligne - les champs seront en colonne */
+.form-row {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* Les champs dans form-row suivent le même style que les autres */
+.form-row .form-group {
+    margin-bottom: 0;
+}
+
+/* Ajuster la carte pour l'inscription */
+.auth-card {
+    max-width: 450px;
+}
+
+/* Style pour les indications de sécurité du mot de passe */
+.password-strength {
+    display: flex;
+    gap: 5px;
+    margin-top: 8px;
+}
+
+.strength-bar {
+    flex: 1;
+    height: 4px;
+    background: var(--border);
+    border-radius: 2px;
+    transition: all 0.3s ease;
+}
+
+.strength-bar.active {
+    background: var(--highlight);
+}
+
+.password-requirements {
+    font-size: 12px;
+    color: var(--text-tertiary);
+    margin-top: 8px;
+}
+
+.requirement {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin-bottom: 4px;
+}
+
+.requirement.valid {
+    color: #51cf66;
+}
+
+.requirement svg {
+    width: 14px;
+    height: 14px;
+}
+
+/* Responsive - pas de changement nécessaire car déjà en colonne */
+@media (max-width: 480px) {
+    .auth-card {
+        max-width: 100%;
+    }
+}

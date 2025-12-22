@@ -1,0 +1,167 @@
+/* src/styles/SidePanel.css */
+
+/* Barre latérale des recommandations */
+.side-panel {
+    width: 320px;
+    background: var(--secondary);
+    position: fixed;
+    right: 0;
+    top: 0;
+    height: 100vh;
+    padding: 20px;
+    overflow-y: auto;
+    box-shadow: -3px 0 10px var(--shadow);
+    z-index: 90;
+    transition: transform 0.3s ease;
+}
+
+.panel-header {
+    font-size: 20px;
+    margin-bottom: 25px;
+    color: var(--highlight);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.friends-section,
+.groups-section,
+.events-section {
+    margin-bottom: 30px;
+}
+
+.section-title {
+    font-size: 16px;
+    margin-bottom: 15px;
+    color: var(--text-secondary);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.friend-card {
+    display: flex;
+    align-items: center;
+    padding: 12px;
+    border-radius: 10px;
+    margin-bottom: 10px;
+    background: var(--hover-bg);
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.friend-card:hover {
+    background: var(--input-bg);
+    transform: translateX(5px);
+}
+
+.friend-avatar {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    background: var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    margin-right: 12px;
+}
+
+.friend-info {
+    flex: 1;
+}
+
+.friend-name {
+    font-weight: 600;
+    margin-bottom: 3px;
+}
+
+.friend-mutual {
+    font-size: 12px;
+    color: var(--text-tertiary);
+}
+
+.friend-action {
+    background: var(--highlight);
+    color: white;
+    border: none;
+    border-radius: 15px;
+    padding: 6px 12px;
+    font-size: 12px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.friend-action:hover {
+    background: #ff5c7c;
+    transform: scale(1.05);
+}
+
+.friend-action.added {
+    background: var(--accent);
+}
+
+.group-card,
+.event-card {
+    background: var(--hover-bg);
+    border-radius: 10px;
+    padding: 15px;
+    margin-bottom: 15px;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.group-card:hover,
+.event-card:hover {
+    background: var(--input-bg);
+    transform: translateX(5px);
+}
+
+.group-name,
+.event-name {
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+.group-members,
+.event-details {
+    font-size: 12px;
+    color: var(--text-tertiary);
+    margin-bottom: 10px;
+}
+
+.join-btn {
+    background: var(--accent);
+    color: white;
+    border: none;
+    border-radius: 15px;
+    padding: 6px 12px;
+    font-size: 12px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.join-btn:hover {
+    background: #1a3a6b;
+}
+
+.join-btn.added {
+    background: var(--highlight);
+}
+
+/* Responsive */
+@media (max-width: 1200px) {
+    .side-panel {
+        width: 280px;
+    }
+}
+
+@media (max-width: 992px) {
+    .side-panel {
+        transform: translateX(100%);
+    }
+    
+    .side-panel.active {
+        transform: translateX(0);
+    }
+}

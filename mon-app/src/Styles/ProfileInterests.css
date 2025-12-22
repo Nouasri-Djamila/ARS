@@ -1,0 +1,40 @@
+.profile-interests {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    margin-bottom: 20px;
+    max-width: 500px;
+}
+
+.interest-tag {
+    background: var(--interest-bg);
+    color: var(--interest-color);
+    padding: 6px 15px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.interest-tag:hover {
+    background: var(--accent);
+    color: white;
+    transform: translateY(-2px);
+}
+
+@media (max-width: 768px) {
+    .profile-interests {
+        max-width: 100%;
+        gap: 8px;
+    }
+    
+    .interest-tag {
+        font-size: 12px;
+        padding: 5px 12px;
+    }
+}

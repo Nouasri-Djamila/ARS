@@ -1,0 +1,215 @@
+/* src/styles/Home.css */
+
+/* Variables pour le mode sombre (par défaut) */
+:root[data-theme="dark"] {
+    --primary: #1a1a2e;
+    --secondary: #16213e;
+    --accent: #0f3460;
+    --highlight: #e94560;
+    --text: #f1f1f1;
+    --text-secondary: rgba(255, 255, 255, 0.7);
+    --text-tertiary: rgba(255, 255, 255, 0.5);
+    --border: rgba(255, 255, 255, 0.1);
+    --hover-bg: rgba(255, 255, 255, 0.05);
+    --input-bg: rgba(255, 255, 255, 0.05);
+    --shadow: rgba(0, 0, 0, 0.3);
+    --tag-bg: rgba(233, 69, 96, 0.2);
+    --tag-color: #ff6b81;
+}
+
+/* Variables pour le mode clair */
+:root[data-theme="light"] {
+    --primary: #f5f7fa;
+    --secondary: #ffffff;
+    --accent: #5c7cfa;
+    --highlight: #e94560;
+    --text: #1a1a2e;
+    --text-secondary: rgba(26, 26, 46, 0.7);
+    --text-tertiary: rgba(26, 26, 46, 0.5);
+    --border: rgba(0, 0, 0, 0.1);
+    --hover-bg: rgba(0, 0, 0, 0.05);
+    --input-bg: #f8f9fa;
+    --shadow: rgba(0, 0, 0, 0.1);
+    --tag-bg: rgba(233, 69, 96, 0.1);
+    --tag-color: #e94560;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: var(--primary);
+    color: var(--text);
+    overflow-x: hidden;
+    min-height: 100vh;
+    background-image: 
+        radial-gradient(circle at 10% 20%, rgba(15, 52, 96, 0.2) 0%, transparent 20%),
+        radial-gradient(circle at 90% 80%, rgba(233, 69, 96, 0.15) 0%, transparent 20%);
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+[data-theme="light"] body {
+    background-image: 
+        radial-gradient(circle at 10% 20%, rgba(92, 124, 250, 0.1) 0%, transparent 20%),
+        radial-gradient(circle at 90% 80%, rgba(233, 69, 96, 0.1) 0%, transparent 20%);
+}
+
+/* Container principal */
+.app-container {
+    display: flex;
+    min-height: 100vh;
+    position: relative;
+}
+
+/* Zone de contenu principal */
+.main-content {
+    flex: 1;
+    margin-left: 80px;
+    margin-right: 320px;
+    padding: 20px;
+    position: relative;
+    z-index: 1;
+    transition: margin-right 0.3s ease;
+}
+
+/* Fil d'actualité */
+.feed {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 25px;
+}
+
+/* Bouton pour masquer/afficher le panneau latéral (mobile) */
+.toggle-panel {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 50px;
+    height: 50px;
+    background: var(--highlight);
+    border-radius: 50%;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 200;
+    box-shadow: 0 4px 10px var(--shadow);
+    transition: all 0.3s ease;
+    font-size: 24px;
+}
+
+.toggle-panel:hover {
+    transform: scale(1.1);
+}
+
+/* Responsive */
+@media (max-width: 1200px) {
+    .main-content {
+        margin-right: 280px;
+    }
+}
+
+@media (max-width: 992px) {
+    .main-content {
+        margin-right: 0;
+    }
+    
+    .toggle-panel {
+        display: flex;
+    }
+}
+
+@media (max-width: 768px) {
+    .main-content {
+        margin-left: 60px;
+    }
+    
+    .feed {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    .main-content {
+        padding: 10px;
+    }
+}
+/* Badge RECOMMANDÉ pour les posts */
+.post-wrapper {
+  position: relative;
+  margin-bottom: 20px;
+}
+
+.recommended-badge {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  border-radius: 8px 8px 0 0;
+  position: relative;
+  margin-bottom: -8px;
+  z-index: 1;
+  width: fit-content;
+  box-shadow: 0 2px 8px rgba(102, 126, 234, 0.3);
+  animation: slideDown 0.3s ease-out;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.recommended-badge svg {
+  width: 16px;
+  height: 16px;
+  animation: sparkle 2s ease-in-out infinite;
+}
+
+@keyframes sparkle {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.7;
+    transform: scale(1.1);
+  }
+}
+
+.recommended-badge span {
+  text-transform: uppercase;
+}
+
+/* Ajuster le post-card pour qu'il se connecte au badge */
+.post-wrapper .post-card {
+  border-top-left-radius: 0;
+}
+
+/* Version mobile */
+@media (max-width: 768px) {
+  .recommended-badge {
+    font-size: 10px;
+    padding: 5px 10px;
+    gap: 4px;
+  }
+  
+  .recommended-badge svg {
+    width: 14px;
+    height: 14px;
+  }
+}
